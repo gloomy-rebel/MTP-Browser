@@ -1,15 +1,21 @@
 #!/bin/sh
 # Builds MTPBrowser in release mode and wraps it into "MTP Browser.app" (ad-hoc signed,
 # not sandboxed — a sandboxed build would need the com.apple.security.device.usb entitlement).
+# The app is universal (Apple silicon + Intel) by default; ARCHS=arm64 builds one architecture.
 set -eu
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CONFIG="${CONFIG:-release}"
+ARCHS="${ARCHS:-arm64 x86_64}"
 APP="$ROOT/MTP Browser.app"
 
 cd "$ROOT"
-swift build -c "$CONFIG" --product MTPBrowser
-BIN="$(swift build -c "$CONFIG" --show-bin-path)/MTPBrowser"
+ARCH_FLAGS=""
+for arch in $ARCHS; do ARCH_FLAGS="$ARCH_FLAGS --arch $arch"; done
+# shellcheck disable=SC2086  # ARCH_FLAGS is meant to split into separate arguments
+swift build -c "$CONFIG" $ARCH_FLAGS --product MTPBrowser
+# shellcheck disable=SC2086
+BIN="$(swift build -c "$CONFIG" $ARCH_FLAGS --show-bin-path)/MTPBrowser"
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"

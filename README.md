@@ -313,7 +313,7 @@ Install the CLI somewhere on your `PATH`:
 cp .build/release/mtp /usr/local/bin/
 ```
 
-Build the app bundle (ad-hoc signed; its icon is rendered from `Sources/MTPBrowser/Resources/logo.svg`):
+Build the app bundle (universal for Apple silicon and Intel, ad-hoc signed; its icon is rendered from `Sources/MTPBrowser/Resources/logo.svg`):
 
 ```bash
 ./scripts/make-app.sh && open "MTP Browser.app"
